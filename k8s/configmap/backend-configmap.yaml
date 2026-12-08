@@ -4,5 +4,5 @@ metadata:
   name: backend-config
   namespace: app
 data:
-  DB_HOST: postgres
+  DB_HOST: postgres-service
   DB_PORT: "5432"
