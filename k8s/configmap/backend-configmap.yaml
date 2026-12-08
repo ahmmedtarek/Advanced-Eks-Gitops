@@ -4,5 +4,5 @@ metadata:
   name: backend-config
   namespace: app
 data:
-  DB_HOST: postgres-service
+  DB_HOST: devops-postgres.c7ciagqwqake.eu-north-1.rds.amazonaws.com
   DB_PORT: "5432"

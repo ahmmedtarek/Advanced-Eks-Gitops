@@ -20,10 +20,20 @@ spec:
       port: 8000
 
   egress:
+  
   - to:
     - podSelector:
         matchLabels:
           app: postgres
+    ports:
+    - protocol: TCP
+      port: 5432
+
+  - to:
+    - ipBlock:
+        cidr: 10.0.3.0/24
+    - ipBlock:
+        cidr: 10.0.4.0/24      
     ports:
     - protocol: TCP
       port: 5432
