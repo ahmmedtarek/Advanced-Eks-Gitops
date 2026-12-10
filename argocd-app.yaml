@@ -1,0 +1,31 @@
+project: default
+destination:
+  server: https://kubernetes.default.svc
+  namespace: app
+syncPolicy:
+  automated:
+    prune: false
+    selfHeal: true
+    enabled: true
+sources:
+  - repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    path: k8s/deployments/
+    targetRevision: HEAD
+  - repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    path: k8s/ingress/
+    targetRevision: HEAD
+  - repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    path: k8s/namespace/
+    targetRevision: HEAD
+  - repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    path: k8s/network-policies/
+    targetRevision: HEAD
+  - repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    path: k8s/RBAC/
+    targetRevision: HEAD
+  - repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    path: k8s/service/
+    targetRevision: HEAD
+  - repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    path: k8s/configmap/
+    targetRevision: HEAD
