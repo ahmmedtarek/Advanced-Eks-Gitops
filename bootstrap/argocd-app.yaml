@@ -1,0 +1,825 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  creationTimestamp: "2026-12-07T20:14:12Z"
+  generation: 1628
+  name: cd
+  namespace: argocd
+  resourceVersion: "1658216"
+  uid: 57a2e3f3-b9df-40ae-b9cf-7703eb08811b
+spec:
+  destination:
+    namespace: app
+    server: https://kubernetes.default.svc
+  project: default
+  sources:
+  - path: k8s/deployments/
+    repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    targetRevision: HEAD
+  - path: k8s/ingress/
+    repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    targetRevision: HEAD
+  - path: k8s/namespace/
+    repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    targetRevision: HEAD
+  - path: k8s/network-policies/
+    repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    targetRevision: HEAD
+  - path: k8s/RBAC/
+    repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    targetRevision: HEAD
+  - path: k8s/service/
+    repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    targetRevision: HEAD
+  - path: k8s/configmap/
+    repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: false
+      selfHeal: true
+status:
+  controllerNamespace: argocd
+  health:
+    lastTransitionTime: "2026-12-10T21:02:33Z"
+    status: Healthy
+  history:
+  - deployStartedAt: "2026-12-07T20:55:48Z"
+    deployedAt: "2026-12-07T20:55:50Z"
+    id: 2
+    initiatedBy:
+      automated: true
+    revisions:
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    - 291f706b536d8c4a857063efb78f0ba5fecc4164
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/secret/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/statefulset/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-08T16:57:35Z"
+    deployedAt: "2026-12-08T16:57:36Z"
+    id: 3
+    initiatedBy:
+      automated: true
+    revisions:
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    - 63beebc5c62abaee332f63613345527dc9f7f807
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/secret/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/statefulset/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-08T17:50:12Z"
+    deployedAt: "2026-12-08T17:50:14Z"
+    id: 4
+    initiatedBy:
+      automated: true
+    revisions:
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    - 889e649b0c711166052a8f417f0fdca73b482525
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/secret/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/statefulset/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-08T20:57:43Z"
+    deployedAt: "2026-12-08T20:57:46Z"
+    id: 5
+    initiatedBy:
+      automated: true
+    revisions:
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    - d54ac30bc458dbcdc6984596d6b206f9bd8407f2
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/secret/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/statefulset/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-08T21:27:39Z"
+    deployedAt: "2026-12-08T21:27:40Z"
+    id: 6
+    initiatedBy:
+      automated: true
+    revisions:
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    - a8f557e28f8bfda3b07e9c02c4b4cb6b587790e8
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/secret/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/statefulset/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-09T03:29:57Z"
+    deployedAt: "2026-12-09T03:29:59Z"
+    id: 7
+    initiatedBy:
+      automated: true
+    revisions:
+    - b4f53c83a64651e2cb8c3071d719c7ad6cc82ab5
+    - b4f53c83a64651e2cb8c3071d719c7ad6cc82ab5
+    - b4f53c83a64651e2cb8c3071d719c7ad6cc82ab5
+    - b4f53c83a64651e2cb8c3071d719c7ad6cc82ab5
+    - b4f53c83a64651e2cb8c3071d719c7ad6cc82ab5
+    - b4f53c83a64651e2cb8c3071d719c7ad6cc82ab5
+    - b4f53c83a64651e2cb8c3071d719c7ad6cc82ab5
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-10T18:12:29Z"
+    deployedAt: "2026-12-10T18:12:34Z"
+    id: 8
+    initiatedBy:
+      automated: true
+    revisions:
+    - 7a0bd584179988dfa445732e12c3952452afd583
+    - 7a0bd584179988dfa445732e12c3952452afd583
+    - 7a0bd584179988dfa445732e12c3952452afd583
+    - 7a0bd584179988dfa445732e12c3952452afd583
+    - 7a0bd584179988dfa445732e12c3952452afd583
+    - 7a0bd584179988dfa445732e12c3952452afd583
+    - 7a0bd584179988dfa445732e12c3952452afd583
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-10T18:16:11Z"
+    deployedAt: "2026-12-10T18:16:13Z"
+    id: 9
+    initiatedBy:
+      automated: true
+    revisions:
+    - 460266c303228ece25350e8ba3289c144b572394
+    - 460266c303228ece25350e8ba3289c144b572394
+    - 460266c303228ece25350e8ba3289c144b572394
+    - 460266c303228ece25350e8ba3289c144b572394
+    - 460266c303228ece25350e8ba3289c144b572394
+    - 460266c303228ece25350e8ba3289c144b572394
+    - 460266c303228ece25350e8ba3289c144b572394
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-10T20:53:50Z"
+    deployedAt: "2026-12-10T20:53:53Z"
+    id: 10
+    initiatedBy:
+      automated: true
+    revisions:
+    - 5eb46e569e3d2d53a25d3af4dcf9bc520dcdf861
+    - 5eb46e569e3d2d53a25d3af4dcf9bc520dcdf861
+    - 5eb46e569e3d2d53a25d3af4dcf9bc520dcdf861
+    - 5eb46e569e3d2d53a25d3af4dcf9bc520dcdf861
+    - 5eb46e569e3d2d53a25d3af4dcf9bc520dcdf861
+    - 5eb46e569e3d2d53a25d3af4dcf9bc520dcdf861
+    - 5eb46e569e3d2d53a25d3af4dcf9bc520dcdf861
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  - deployStartedAt: "2026-12-10T21:02:21Z"
+    deployedAt: "2026-12-10T21:02:22Z"
+    id: 11
+    initiatedBy:
+      automated: true
+    revisions:
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    source:
+      repoURL: ""
+    sources:
+    - path: k8s/deployments/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/ingress/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/namespace/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/network-policies/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/RBAC/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/service/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+    - path: k8s/configmap/
+      repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+      targetRevision: HEAD
+  operationState:
+    finishedAt: "2026-12-10T21:02:22Z"
+    message: successfully synced (all tasks run)
+    operation:
+      initiatedBy:
+        automated: true
+      retry:
+        limit: 5
+      sync:
+        revisions:
+        - a84596a3ea49da713a4305cc4014fcbc29bd023c
+        - a84596a3ea49da713a4305cc4014fcbc29bd023c
+        - a84596a3ea49da713a4305cc4014fcbc29bd023c
+        - a84596a3ea49da713a4305cc4014fcbc29bd023c
+        - a84596a3ea49da713a4305cc4014fcbc29bd023c
+        - a84596a3ea49da713a4305cc4014fcbc29bd023c
+        - a84596a3ea49da713a4305cc4014fcbc29bd023c
+        sources:
+        - path: k8s/deployments/
+          repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+          targetRevision: HEAD
+        - path: k8s/ingress/
+          repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+          targetRevision: HEAD
+        - path: k8s/namespace/
+          repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+          targetRevision: HEAD
+        - path: k8s/network-policies/
+          repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+          targetRevision: HEAD
+        - path: k8s/RBAC/
+          repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+          targetRevision: HEAD
+        - path: k8s/service/
+          repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+          targetRevision: HEAD
+        - path: k8s/configmap/
+          repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+          targetRevision: HEAD
+    phase: Succeeded
+    startedAt: "2026-12-10T21:02:21Z"
+    syncResult:
+      resources:
+      - group: ""
+        hookPhase: Running
+        kind: Namespace
+        message: namespace/app unchanged
+        name: app
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Namespace
+        message: namespace/argocd unchanged
+        name: argocd
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Namespace
+        message: namespace/monitoring unchanged
+        name: monitoring
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: networking.k8s.io
+        hookPhase: Running
+        kind: NetworkPolicy
+        message: networkpolicy.networking.k8s.io/default-deny unchanged
+        name: default-deny
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: networking.k8s.io
+        hookPhase: Running
+        kind: NetworkPolicy
+        message: networkpolicy.networking.k8s.io/frontend-network-policy unchanged
+        name: frontend-network-policy
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: networking.k8s.io
+        hookPhase: Running
+        kind: NetworkPolicy
+        message: networkpolicy.networking.k8s.io/backend-network-policy unchanged
+        name: backend-network-policy
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: networking.k8s.io
+        hookPhase: Running
+        kind: NetworkPolicy
+        message: networkpolicy.networking.k8s.io/allow-dns unchanged
+        name: allow-dns
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ServiceAccount
+        message: serviceaccount/aws-load-balancer-controller unchanged
+        name: aws-load-balancer-controller
+        namespace: kube-system
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: ConfigMap
+        message: configmap/backend-config unchanged
+        name: backend-config
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: rbac.authorization.k8s.io
+        hookPhase: Running
+        kind: Role
+        message: role.rbac.authorization.k8s.io/app-readonly reconciledrole.rbac.authorization.k8s.io/app-readonly
+          unchanged
+        name: app-readonly
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: rbac.authorization.k8s.io
+        hookPhase: Running
+        kind: RoleBinding
+        message: rolebinding.rbac.authorization.k8s.io/app-readonly-binding reconciledrolebinding.rbac.authorization.k8s.io/app-readonly-binding
+          unchanged
+        name: app-readonly-binding
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/backend unchanged
+        name: backend
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: ""
+        hookPhase: Running
+        kind: Service
+        message: service/frontend unchanged
+        name: frontend
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - 006209503118.dkr.ecr.eu-north-1.amazonaws.com/frontend:a801a9b1066e36c2ba9523bae4ad9695cadba696
+        kind: Deployment
+        message: deployment.apps/frontend configured
+        name: frontend
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: apps
+        hookPhase: Running
+        images:
+        - 006209503118.dkr.ecr.eu-north-1.amazonaws.com/backend:a801a9b1066e36c2ba9523bae4ad9695cadba696
+        kind: Deployment
+        message: deployment.apps/backend configured
+        name: backend
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      - group: networking.k8s.io
+        hookPhase: Running
+        kind: Ingress
+        message: ingress.networking.k8s.io/frontend-ingress unchanged
+        name: frontend-ingress
+        namespace: app
+        status: Synced
+        syncPhase: Sync
+        version: v1
+      revision: ""
+      revisions:
+      - a84596a3ea49da713a4305cc4014fcbc29bd023c
+      - a84596a3ea49da713a4305cc4014fcbc29bd023c
+      - a84596a3ea49da713a4305cc4014fcbc29bd023c
+      - a84596a3ea49da713a4305cc4014fcbc29bd023c
+      - a84596a3ea49da713a4305cc4014fcbc29bd023c
+      - a84596a3ea49da713a4305cc4014fcbc29bd023c
+      - a84596a3ea49da713a4305cc4014fcbc29bd023c
+      source:
+        repoURL: ""
+      sources:
+      - path: k8s/deployments/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/ingress/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/namespace/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/network-policies/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/RBAC/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/service/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/configmap/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+  reconciledAt: "2026-12-10T21:08:32Z"
+  resourceHealthSource: appTree
+  resources:
+  - kind: ConfigMap
+    name: backend-config
+    namespace: app
+    status: Synced
+    version: v1
+  - kind: Namespace
+    name: app
+    status: Synced
+    version: v1
+  - kind: Namespace
+    name: argocd
+    status: Synced
+    version: v1
+  - kind: Namespace
+    name: monitoring
+    status: Synced
+    version: v1
+  - kind: Service
+    name: backend
+    namespace: app
+    status: Synced
+    version: v1
+  - kind: Service
+    name: frontend
+    namespace: app
+    status: Synced
+    version: v1
+  - kind: ServiceAccount
+    name: aws-load-balancer-controller
+    namespace: kube-system
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: backend
+    namespace: app
+    status: Synced
+    version: v1
+  - group: apps
+    kind: Deployment
+    name: frontend
+    namespace: app
+    status: Synced
+    version: v1
+  - group: networking.k8s.io
+    kind: Ingress
+    name: frontend-ingress
+    namespace: app
+    status: Synced
+    version: v1
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+    name: allow-dns
+    namespace: app
+    status: Synced
+    version: v1
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+    name: backend-network-policy
+    namespace: app
+    status: Synced
+    version: v1
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+    name: default-deny
+    namespace: app
+    status: Synced
+    version: v1
+  - group: networking.k8s.io
+    kind: NetworkPolicy
+    name: frontend-network-policy
+    namespace: app
+    status: Synced
+    version: v1
+  - group: rbac.authorization.k8s.io
+    kind: Role
+    name: app-readonly
+    namespace: app
+    status: Synced
+    version: v1
+  - group: rbac.authorization.k8s.io
+    kind: RoleBinding
+    name: app-readonly-binding
+    namespace: app
+    status: Synced
+    version: v1
+  sourceHydrator: {}
+  sourceTypes:
+  - Directory
+  - Directory
+  - Directory
+  - Directory
+  - Directory
+  - Directory
+  - Directory
+  summary:
+    externalURLs:
+    - http://k8s-app-frontend-78598dbca5-846597474.eu-north-1.elb.amazonaws.com/
+    images:
+    - 006209503118.dkr.ecr.eu-north-1.amazonaws.com/backend:a801a9b1066e36c2ba9523bae4ad9695cadba696
+    - 006209503118.dkr.ecr.eu-north-1.amazonaws.com/frontend:a801a9b1066e36c2ba9523bae4ad9695cadba696
+  sync:
+    comparedTo:
+      destination:
+        namespace: app
+        server: https://kubernetes.default.svc
+      source:
+        repoURL: ""
+      sources:
+      - path: k8s/deployments/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/ingress/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/namespace/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/network-policies/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/RBAC/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/service/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+      - path: k8s/configmap/
+        repoURL: https://github.com/ahmmedtarek/Advanced-Eks-Gitops.git
+        targetRevision: HEAD
+    revisions:
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    - a84596a3ea49da713a4305cc4014fcbc29bd023c
+    status: Synced

@@ -1,0 +1,6 @@
+clusterName: devops-eks-cluster
+region: eu-north-1
+serviceAccount:
+  create: false
+  name: aws-load-balancer-controller
+vpcId: vpc-0b1b04ea08845b50b
