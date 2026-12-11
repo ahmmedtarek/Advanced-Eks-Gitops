@@ -17,7 +17,7 @@ spec:
     spec:
       automountServiceAccountToken: false
       containers:
-      - image: 006209503118.dkr.ecr.eu-north-1.amazonaws.com/frontend:be038f0075223a5d8bba5d5dd267a96e35c9670e
+      - image: 006209503118.dkr.ecr.eu-north-1.amazonaws.com/frontend:b45f18750cf602148b628606b55a407aeb0d0678
         name: frontend
         ports:
         - containerPort: 8080
