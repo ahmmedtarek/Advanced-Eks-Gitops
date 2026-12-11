@@ -6,7 +6,6 @@ metadata:
   name: backend
   namespace: app
 spec:
-  spec:
   replicas: 2
   strategy:
     type: RollingUpdate
