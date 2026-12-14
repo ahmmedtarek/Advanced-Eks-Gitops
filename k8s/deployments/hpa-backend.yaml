@@ -1,11 +1,8 @@
 apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
-  creationTimestamp: "2026-12-14T12:00:56Z"
   name: backend
   namespace: app
-  resourceVersion: "3137881"
-  uid: 9873b45c-c0f9-4391-a2a5-95fdaa024708
 spec:
   maxReplicas: 2
   metrics:
