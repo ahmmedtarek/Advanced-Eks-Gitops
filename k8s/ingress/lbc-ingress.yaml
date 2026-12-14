@@ -10,14 +10,14 @@ metadata:
     alb.ingress.kubernetes.io/target-type: ip
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
     alb.ingress.kubernetes.io/ssl-redirect: '443'
-    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-north-1:006209503118:certificate/bc5472cb-cb9f-4297-b297-efb028e34578
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:eu-north-1:006209503118:certificate/6ac1f4ae-b232-4fbd-a437-f43ca27b22f6
     alb.ingress.kubernetes.io/healthcheck-path: /
     alb.ingress.kubernetes.io/success-codes: "200"
 
 spec:
   ingressClassName: alb
   rules:
-  - host: items.aclclouds.online
+  - host: www.items.aclclouds.online
     http:
         paths:
           - path: /
