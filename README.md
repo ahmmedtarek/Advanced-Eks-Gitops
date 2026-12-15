@@ -60,8 +60,64 @@ cd Advanced-Eks-Gitops
 kubectl apply -f k8s/namespace/                         # app, argocd, monitoring
 kubectl apply -f k8s/sc/                                # StorageClass monitoring-ebs (gp3, encrypted)
 kubectl apply -f k8s/RBAC/lbc-service-account.yaml      # service account annotated with the IRSA role
-#Edit the config map to add the new rds endpoints.
 ```
+### Update RDS Endpoint
+
+After Terraform creates the RDS instance, its endpoint may differ from the previous deployment. The backend ConfigMap must be updated before deploying the application through Argo CD.
+
+1. Navigate to the Terraform dev environment:
+
+```bash
+cd Advanced-Eks-Platform/Terraform/environment/dev
+```
+
+2. Retrieve the newly created RDS endpoint:
+
+```bash
+terraform output -raw db_address
+```
+
+3. Open the backend ConfigMap in the GitOps repository:
+
+```bash
+cd ../../../../Advanced-Eks-Gitops
+
+nano k8s/configmap/backend-configmap.yaml
+```
+
+4. Update the `DB_HOST` value with the endpoint returned by Terraform.
+
+For example:
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: app
+data:
+  DB_HOST: "NEW_RDS_ENDPOINT"
+```
+
+Replace `NEW_RDS_ENDPOINT` with the actual endpoint. Do not include `https://` or a port number; the backend uses PostgreSQL's default port unless `DB_PORT` is explicitly configured.
+
+5. Save the file, commit, and push the change:
+
+```bash
+git add k8s/configmap/backend-configmap.yaml
+
+git commit -m "Update RDS endpoint after infrastructure rebuild"
+
+git push origin main
+```
+
+6. Verify that Argo CD applies the updated ConfigMap:
+
+```bash
+kubectl get configmap backend-config -n app -o yaml
+```
+
+**Important:** The RDS endpoint is configuration, not a credential. Database username and password must remain in the Kubernetes Secret `rds-secret`, populated by `bootstrap/create-rds-secret.sh`. Do not store credentials in the ConfigMap or commit them to Git.
 
 The service account is applied by hand because the LBC must exist **before** ArgoCD does. ArgoCD later adopts it
 because `k8s/RBAC/` is one of its sources.
@@ -212,7 +268,204 @@ Open `https://www.items.aclclouds.online`, add an item, and confirm it persists.
 | HPA shows `<unknown>` | metrics-server add-on not running, or the pods have no resource requests. |
 | Backend fails to connect to the database | `rds-secret` missing or stale, `DB_HOST` outdated, or the backend network policy CIDRs don't cover the RDS subnets. |
 
-## Teardown
 
-See the teardown section of the platform repo's README. In short: pause ArgoCD sync, delete the ingress and wait for
-the ALB to disappear, then `terraform destroy`, then check for leftover EBS volumes, NAT gateways and Elastic IPs.
+## Complete Teardown
+
+This procedure removes the Kubernetes workloads, Helm releases, and AWS infrastructure created for this project.
+
+**Important warnings:**
+- The RDS configuration currently uses `skip_final_snapshot = true`. Destroying the RDS instance permanently deletes its data unless you create a backup first.
+- The monitoring StorageClass uses `reclaimPolicy: Delete`. Deleting its PVCs can permanently delete the associated EBS volumes and monitoring data.
+- Do not destroy the Terraform bootstrap environment. It contains the S3 bucket and DynamoDB table required for Terraform remote state.
+
+### 1. Protect Important Data
+
+Before starting:
+
+- Export or back up the PostgreSQL database if its data must be preserved.
+- Export any Prometheus or Grafana data you want to retain.
+- Confirm that the AWS CLI is configured for the correct AWS account and region.
+
+```bash
+aws sts get-caller-identity
+aws configure get region
+```
+
+### 2. Stop Argo CD Automated Reconciliation
+
+Argo CD must stop managing the application before resources are manually deleted. Otherwise, it may recreate resources during teardown.
+
+Edit `bootstrap/argocd-app.yaml` and temporarily disable automated synchronization:
+
+```yaml
+syncPolicy:
+  # automated:
+  #   prune: false
+  #   selfHeal: true
+```
+
+Apply the updated Application configuration:
+
+```bash
+kubectl apply -f bootstrap/argocd-app.yaml
+```
+
+Verify that automated synchronization is disabled:
+
+```bash
+kubectl get application cd -n argocd -o yaml
+```
+
+Keep Argo CD running until the application resources have been removed.
+
+### 3. Delete the Application Ingress
+
+Delete the Ingress while AWS Load Balancer Controller is still running:
+
+```bash
+kubectl delete -f k8s/ingress/lbc-ingress.yaml
+```
+
+Wait for the associated Application Load Balancer and target groups to be deleted.
+
+Check the Ingress:
+
+```bash
+kubectl get ingress -n app
+```
+
+Check AWS Load Balancers:
+
+```bash
+aws elbv2 describe-load-balancers \
+  --region eu-north-1
+```
+
+Do not proceed until the project's ALB has been removed.
+
+### 4. Uninstall Monitoring
+
+Uninstall the kube-prometheus-stack Helm release:
+
+```bash
+helm uninstall prometheus -n monitoring
+```
+
+Check the remaining monitoring resources:
+
+```bash
+kubectl get pods,pvc -n monitoring
+```
+
+If the monitoring data is disposable, delete the remaining PVCs:
+
+```bash
+kubectl delete pvc --all -n monitoring
+```
+
+Verify that the associated EBS volumes have been deleted. Keep the EBS CSI driver available until volume cleanup is complete.
+
+### 5. Remove Application Resources
+
+After Argo CD reconciliation has been disabled, remove the application resources.
+
+```bash
+kubectl delete namespace app
+```
+
+Verify that the namespace and its workloads are gone:
+
+```bash
+kubectl get namespace app
+kubectl get pods -A
+```
+
+### 6. Uninstall Argo CD
+
+Once application resources are no longer managed by Argo CD:
+
+```bash
+helm uninstall argocd -n argocd
+```
+
+If the namespace still contains resources and you no longer need them:
+
+```bash
+kubectl delete namespace argocd
+```
+
+### 7. Uninstall AWS Load Balancer Controller
+
+Uninstall the controller only after all Ingress resources have been deleted and the ALB cleanup has completed.
+
+Use the Helm release name and namespace from your installation:
+
+```bash
+helm uninstall aws-load-balancer-controller -n kube-system
+```
+
+Verify that the controller is no longer running:
+
+```bash
+kubectl get pods -n kube-system
+```
+
+### 8. Destroy the Terraform Dev Environment
+
+Move to the Terraform dev environment in the `Advanced-Eks-Platform` repository:
+
+```bash
+cd Terraform/environment/dev
+```
+
+Initialize Terraform and review the destroy plan:
+
+```bash
+terraform init
+terraform plan -destroy
+```
+
+Carefully inspect the resources that will be deleted.
+
+If the plan is correct:
+
+```bash
+terraform destroy
+```
+
+**Do not destroy `Terraform/bootstrap`.** The bootstrap environment owns the remote state S3 bucket and DynamoDB locking table. These resources must remain available for future Terraform operations.
+
+### 9. Verify AWS Resource Cleanup
+
+After Terraform finishes, verify that no unintended resources remain.
+
+Check for:
+
+- Application Load Balancers and target groups.
+- NAT Gateway and associated Elastic IP.
+- EBS volumes.
+- RDS instance and associated storage.
+- EKS cluster and managed node group.
+- Unused security groups and network interfaces.
+
+Example checks:
+
+```bash
+aws elbv2 describe-load-balancers --region eu-north-1
+
+aws ec2 describe-nat-gateways --region eu-north-1
+
+aws ec2 describe-volumes --region eu-north-1
+
+aws rds describe-db-instances --region eu-north-1
+
+aws eks list-clusters --region eu-north-1
+```
+
+Some AWS resources may take several minutes to disappear after deletion.
+
+### Teardown Complete
+
+At this point, the dev infrastructure and Kubernetes environment should be removed.
+
+The Terraform bootstrap resources must remain intact so the environment can be recreated using the existing remote state configuration.
