@@ -29,9 +29,9 @@ helm list -A -o json | jq -r '.[] | [.name, .namespace, .chart, .app_version] | 
 Then set them once for the commands below:
 
 ```bash
-export LBC_CHART_VERSION=<chart version of aws-load-balancer-controller>
-export ARGO_CHART_VERSION=<chart version of argo-cd>
-export PROM_CHART_VERSION=<chart version of kube-prometheus-stack>
+export LBC_CHART_VERSION="3.7.1"
+export ARGO_CHART_VERSION="10.20.4"
+export PROM_CHART_VERSION="94.7.1"
 ```
 
 ## Step 1: Infrastructure (Terraform)
@@ -53,13 +53,14 @@ kubectl get nodes        # all nodes Ready
 
 Access is granted through an EKS access entry (API authentication mode), also created by Terraform.
 
-## Step 3: Prerequisites the Helm charts expect
+## Step 3: Prerequisites the Helm charts expect and editing the confing map
 
 ```bash
 cd Advanced-Eks-Gitops
 kubectl apply -f k8s/namespace/                         # app, argocd, monitoring
 kubectl apply -f k8s/sc/                                # StorageClass monitoring-ebs (gp3, encrypted)
 kubectl apply -f k8s/RBAC/lbc-service-account.yaml      # service account annotated with the IRSA role
+#Edit the config map to add the new rds endpoints.
 ```
 
 The service account is applied by hand because the LBC must exist **before** ArgoCD does. ArgoCD later adopts it
