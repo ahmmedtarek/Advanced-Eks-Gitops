@@ -134,8 +134,8 @@ kubectl apply -f bootstrap/argocd-app.yaml
 kubectl get application cd -n argocd          # Synced / Healthy after a minute or two
 ```
 
-`argocd-app.yaml` defines one Application (`cd`) with seven sources (`k8s/deployments`, `ingress`, `namespace`,
-`network-policies`, `RBAC`, `service`, `configmap`). Automated sync with self-heal is on; pruning is off.
+`argocd-app.yaml` defines one Application (`cd`) with eight sources (`k8s/deployments`, `ingress`, `namespace`,
+`network-policies`, `RBAC`, `service`, `configmap` , `sc`). Automated sync with self-heal is on; pruning is off.
 
 **Images:** the Deployments reference tags in ECR. After a rebuild ECR is empty, so pods show `ImagePullBackOff`
 until the CI pipeline pushes images. A re-run on the same commit fails at the GitOps update step (nothing to
